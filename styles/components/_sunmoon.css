@@ -1,0 +1,33 @@
+@property --rotation {
+	syntax: "<angle>";
+	inherits: true;
+	initial-value: 0deg;
+}
+
+@keyframes rotate {
+	to {
+		--rotation: 360deg;
+	}
+}
+
+.sunmoon {
+	font-size: 10rem;
+
+	@media ( width > 20rem ) {
+		font-size: 20rem;
+	}
+
+	&::before {
+		display: inline-block;
+		content: '☀️';
+
+		@media ( prefers-color-scheme: dark ) {
+			content: '🌕';
+		}
+
+		@media ( prefers-reduced-motion: no-preference ) {
+			rotate: var( --rotation );
+			animation: rotate 5s linear infinite;
+		}
+	}
+}

@@ -1,0 +1,5 @@
+body {
+	padding-inline: 1rem;
+	display: grid;
+	grid-template: auto auto / 1fr;
+}

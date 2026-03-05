@@ -1,0 +1,20 @@
+@import url( ./_reset.css ) layer( reset );
+@import url( ./_base.css ) layer( base );
+@import url( ./_mobile.css ) layer( mobile ) screen and ( width < 30rem );
+@import url( ./_desktop.css ) layer( desktop ) screen and ( width >= 30rem );
+@import url( ./components/_card.css ) layer( components ) supports( display: flex );
+@import url( ./components/_card-legacy.css ) layer( components ) supports( not ( display: flex ) );
+@import url( ./components/_sunmoon.css ) layer( components );
+
+@layer components {
+	.inverted {
+		background-color: var( --color );
+		color: var( --background-color );
+	}
+}
+
+@layer reset, base, mobile, components;
+
+@media ( width >= 30rem ) {
+	@layer reset, base, desktop, components;
+}

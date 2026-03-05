@@ -1,0 +1,15 @@
+div:has( > card- ) {
+	resize: horizontal;
+	overflow: auto;
+	container-type: inline-size;
+
+	card- {
+		display: flex;
+		flex-direction: column;
+
+		@container ( width >= 20rem ) {
+			flex-direction: row;
+			gap: 0.5rem;
+		}
+	}
+}

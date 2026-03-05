@@ -1,0 +1,31 @@
+:root {
+	--background-color: #fff;
+	--color: #333;
+	--font-family: sans-serif;
+
+	@media( prefers-color-scheme: dark ) {
+		--background-color: #333;
+		--color: #fff;
+	}
+
+	@supports ( font-family: system-ui ) {
+		--font-family: system-ui;
+	}
+}
+
+:root {
+	font-family: var( --font-family );
+	background-color: var( --background-color );
+	color: var( --color );
+	scrollbar-gutter: stable;
+}
+
+h1 {
+	font-size: 2rem;
+}
+
+@scope ( main ) to ( card- ) {
+	p {
+		text-shadow: 1px 1px var( --color );
+	}
+}
